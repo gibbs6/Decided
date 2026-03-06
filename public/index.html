@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Decided — Objective Decision Scoring</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⚖️</span>
+        <span class="logo-text">Decided</span>
+      </div>
+      <p class="tagline">Make better decisions, objectively.</p>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <!-- Step 1: Decision -->
+    <section class="step-card" id="step-1">
+      <div class="step-header">
+        <div class="step-badge">1</div>
+        <div>
+          <h2 class="step-title">What are you deciding?</h2>
+          <p class="step-desc">Describe the decision you need to make.</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <div class="input-row">
+          <input
+            type="text"
+            id="decision-input"
+            class="text-input"
+            placeholder="e.g., Which job offer should I accept?"
+            autocomplete="off"
+          />
+          <button id="suggest-btn" class="btn btn-primary" disabled>
+            <span class="btn-icon" id="suggest-icon">✨</span>
+            <span id="suggest-text">Suggest Values</span>
+          </button>
+        </div>
+
+        <!-- Suggestions area -->
+        <div id="suggestions-area" class="suggestions-area" style="display:none">
+          <div class="suggestions-label">
+            <span>💡 Suggested core values — click to add:</span>
+          </div>
+          <div id="suggestions-chips" class="chips-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2: Options -->
+    <section class="step-card" id="step-2">
+      <div class="step-header">
+        <div class="step-badge">2</div>
+        <div>
+          <h2 class="step-title">What are your options?</h2>
+          <p class="step-desc">Add each option you're considering.</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <div id="options-list" class="tags-list"></div>
+        <div class="input-row mt-2">
+          <input
+            type="text"
+            id="option-input"
+            class="text-input"
+            placeholder="e.g., Company A"
+            autocomplete="off"
+          />
+          <button id="add-option-btn" class="btn btn-secondary">
+            <span>+ Add Option</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3: Core Values -->
+    <section class="step-card" id="step-3">
+      <div class="step-header">
+        <div class="step-badge">3</div>
+        <div>
+          <h2 class="step-title">Define your core values</h2>
+          <p class="step-desc">Each value gets an Impact Score (1–100) that reflects how important it is to you.</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <div id="values-list" class="values-list"></div>
+        <div class="add-value-form mt-2">
+          <input
+            type="text"
+            id="value-name-input"
+            class="text-input"
+            placeholder="e.g., Work-Life Balance"
+            autocomplete="off"
+          />
+          <div class="impact-input-group">
+            <label for="value-impact-input" class="impact-label">Impact</label>
+            <input
+              type="number"
+              id="value-impact-input"
+              class="number-input impact-input"
+              min="1"
+              max="100"
+              value="50"
+            />
+          </div>
+          <button id="add-value-btn" class="btn btn-secondary">
+            <span>+ Add Value</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 4: Scoring Matrix -->
+    <section class="step-card" id="step-4" style="display:none">
+      <div class="step-header">
+        <div class="step-badge">4</div>
+        <div>
+          <h2 class="step-title">Rate each option</h2>
+          <p class="step-desc">For each core value, rate how well each option satisfies it (1 = worst, 10 = best).</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <div id="table-wrapper" class="table-wrapper"></div>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="step-card results-card" id="step-5" style="display:none">
+      <div class="step-header">
+        <div class="step-badge results-badge">🏆</div>
+        <div>
+          <h2 class="step-title">Results</h2>
+          <p class="step-desc">Options ranked by weighted score. Higher is better.</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <div id="results-container" class="results-container"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>Powered by <strong>Claude AI</strong> · Decide with clarity.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
