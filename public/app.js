@@ -491,6 +491,15 @@ valueNameInput.addEventListener('keydown', e => {
   }
 });
 
+/* ── What now panel ──────────────────────────────────────────── */
+const whatNowBtn   = document.getElementById('what-now-btn');
+const whatNowPanel = document.getElementById('what-now-panel');
+whatNowBtn.addEventListener('click', () => {
+  const open = whatNowPanel.style.display !== 'none';
+  whatNowPanel.style.display = open ? 'none' : 'block';
+  whatNowBtn.classList.toggle('active', !open);
+});
+
 /* ── Init ────────────────────────────────────────────────────── */
 suggestBtn.disabled = true;
 renderOptions();
